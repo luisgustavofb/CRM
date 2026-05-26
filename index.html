@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickTrell - CRM & Produtividade</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Estilos -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- FLOATING WINDOW FRAME -->
+    <div class="app-container">
+        <!-- SIDEBAR (ESTILO STEAD CLEAN) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-dropdown" title="Seletor de Espaço de Trabalho">
+                    <div class="brand-icon">
+                        <i data-lucide="layers"></i>
+                    </div>
+                    <span class="brand-name">ClickTrell</span>
+                    <i data-lucide="chevron-down" class="brand-chevron"></i>
+                </div>
+            </div>
+
+            <!-- APENAS DUAS OPÇÕES REQUISITADAS: Dashboard e Minhas Tarefas -->
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="dashboard-section" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-target="tasks-section" id="nav-tasks">
+                    <i data-lucide="kanban"></i>
+                    <span>Minhas Tarefas</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Alex" alt="Avatar" id="user-avatar">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Alex Silva</span>
+                        <span class="user-role">Product Manager</span>
+                    </div>
+                    <button class="btn-logout" title="Sair">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-layout">
+            <!-- TOP HEADER -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="greeting-container">
+                        <h1 class="header-title" id="greeting-title">Olá, Alex! 🚀</h1>
+                        <p class="header-subtitle" id="current-date">Terça-feira, 26 de Maio de 2026</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="global-search" placeholder="Pesquisar tarefas, tags...">
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-icon" id="theme-toggle" title="Alternar Tema">
+                            <i data-lucide="sun"></i>
+                        </button>
+                        <button class="btn-icon notification-btn" title="Notificações">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-badge"></span>
+                        </button>
+                        <button class="btn-primary" id="btn-create-task-header">
+                            <i data-lucide="plus"></i>
+                            <span>Nova Tarefa</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTAINER DE SEÇÕES (SPA) -->
+            <div class="content-container">
+                
+                <!-- SECTION 1: DASHBOARD -->
+                <section id="dashboard-section" class="content-section active">
+                    <!-- Cards de Estatísticas Rápidas -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper blue">
+                                <i data-lucide="list-todo"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total de Tarefas</span>
+                                <span class="stat-value" id="stat-total-tasks">12</span>
+                            </div>
+                            <span class="stat-trend positive">
+                                <i data-lucide="trending-up"></i> +8% este mês
+                            </span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper orange">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Em Progresso</span>
+                                <span class="stat-value" id="stat-pending-tasks">4</span>
+                            </div>
+                            <span class="stat-trend warning">
+                                <i data-lucide="alert-circle"></i> Foco ativo
+                            </span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper green">
+                                <i data-lucide="check-circle2"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Concluídas</span>
+                                <span class="stat-value" id="stat-completed-tasks">8</span>
+                            </div>
+                            <span class="stat-trend positive">
+                                <i data-lucide="arrow-up-right"></i> +12% vs. ontem
+                            </span>
+                        </div>
+
+                        <div class="stat-card productivity-card">
+                            <div class="stat-info">
+                                <span class="stat-label">Produtividade</span>
+                                <span class="stat-value" id="stat-productivity-rate">66%</span>
+                            </div>
+                            <div class="stat-chart-donut">
+                                <svg width="50" height="50" viewBox="0 0 36 36" class="donut">
+                                    <circle class="donut-ring" cx="18" cy="18" r="15.915" fill="transparent" stroke="#f1f5f9" stroke-width="3"></circle>
+                                    <circle class="donut-segment" id="productivity-donut-segment" cx="18" cy="18" r="15.915" fill="transparent" stroke="url(#gradient-prod)" stroke-width="3" stroke-dasharray="66 34" stroke-dashoffset="25"></circle>
+                                    <defs>
+                                        <linearGradient id="gradient-prod" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#3b82f6" />
+                                            <stop offset="100%" stop-color="#2563eb" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="donut-text" id="productivity-donut-text">66%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layout do Dashboard (Duas Colunas) -->
+                    <div class="dashboard-grid">
+                        <!-- Coluna Esquerda: Gráficos de Prioridade & Atividade -->
+                        <div class="dashboard-col">
+                            <!-- Card de Métricas de Prioridade -->
+                            <div class="dashboard-card chart-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Distribuição por Prioridade</h3>
+                                    <span class="card-badge">Foco de Ação</span>
+                                </div>
+                                <div class="priority-chart-container">
+                                    <div class="priority-bars">
+                                        <div class="priority-bar-item">
+                                            <div class="priority-header-info">
+                                                <span class="priority-label"><span class="dot-indicator high"></span>Alta Prioridade</span>
+                                                <span class="priority-count" id="priority-high-count">3 Tarefas</span>
+                                            </div>
+                                            <div class="bar-bg">
+                                                <div class="bar-fill high" id="priority-high-bar" style="width: 25%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="priority-bar-item">
+                                            <div class="priority-header-info">
+                                                <span class="priority-label"><span class="dot-indicator medium"></span>Média Prioridade</span>
+                                                <span class="priority-count" id="priority-medium-count">5 Tarefas</span>
+                                            </div>
+                                            <div class="bar-bg">
+                                                <div class="bar-fill medium" id="priority-medium-bar" style="width: 41%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="priority-bar-item">
+                                            <div class="priority-header-info">
+                                                <span class="priority-label"><span class="dot-indicator low"></span>Baixa Prioridade</span>
+                                                <span class="priority-count" id="priority-low-count">4 Tarefas</span>
+                                            </div>
+                                            <div class="bar-bg">
+                                                <div class="bar-fill low" id="priority-low-bar" style="width: 33%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card de Atividade Recente -->
+                            <div class="dashboard-card activity-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Atividades Recentes</h3>
+                                    <button class="btn-text" id="btn-clear-activities">Limpar Histórico</button>
+                                </div>
+                                <div class="activity-timeline" id="recent-activities">
+                                    <!-- Carregado Dinamicamente -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Tarefas Críticas -->
+                        <div class="dashboard-col">
+                            <div class="dashboard-card critical-tasks-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Atenção Crítica 🚨</h3>
+                                        <p class="card-subtitle">Tarefas prioritárias com prazos curtos</p>
+                                    </div>
+                                    <button class="btn-secondary btn-sm" id="btn-view-all-critical">Ver Todas</button>
+                                </div>
+                                <div class="critical-tasks-list" id="critical-tasks-list">
+                                    <!-- Carregado Dinamicamente -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: TAREFAS (LISTA E KANBAN) -->
+                <section id="tasks-section" class="content-section">
+                    <!-- Painel de Controle de Tarefas -->
+                    <div class="task-control-panel">
+                        <div class="filter-group">
+                            <div class="filter-item">
+                                <label for="filter-priority">Prioridade</label>
+                                <select id="filter-priority">
+                                    <option value="all">Todas</option>
+                                    <option value="alta">Alta</option>
+                                    <option value="media">Média</option>
+                                    <option value="baixa">Baixa</option>
+                                </select>
+                            </div>
+                            <div class="filter-item">
+                                <label for="filter-tag">Tag</label>
+                                <select id="filter-tag">
+                                    <option value="all">Todas as Tags</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Seletor de Visualização (Lista vs Kanban) -->
+                        <div class="view-switcher-container">
+                            <span class="view-switch-label">Visualização:</span>
+                            <div class="view-switcher">
+                                <button class="switcher-btn active" id="switch-kanban" title="Visualização em Kanban">
+                                    <i data-lucide="kanban"></i>
+                                    <span>Kanban</span>
+                                </button>
+                                <button class="switcher-btn" id="switch-list" title="Visualização em Lista">
+                                    <i data-lucide="list"></i>
+                                    <span>Lista</span>
+                                </button>
+                                <div class="switcher-slider"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISUALIZAÇÃO KANBAN (COLUNAS DINÂMICAS) -->
+                    <div id="kanban-view" class="view-container active">
+                        <div class="kanban-board" id="kanban-board">
+                            <!-- Colunas renderizadas dinamicamente -->
+                        </div>
+                    </div>
+
+                    <!-- VISUALIZAÇÃO EM LISTA (DINÂMICA) -->
+                    <div id="list-view" class="view-container">
+                        <div class="list-wrapper" id="list-wrapper">
+                            <!-- Grupos renderizados dinamicamente -->
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CRIAÇÃO / EDIÇÃO DE TAREFA -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-task-title">Nova Tarefa</h2>
+                <button class="btn-close-modal" id="btn-close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <form id="task-form" class="modal-form">
+                <input type="hidden" id="task-id">
+                
+                <div class="form-group">
+                    <label for="task-title-input">Título da Tarefa</label>
+                    <input type="text" id="task-title-input" required placeholder="Digite o nome da tarefa...">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc-input">Descrição</label>
+                    <textarea id="task-desc-input" rows="3" placeholder="Detalhes ou anotações extras..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="task-status-input">Status</label>
+                        <select id="task-status-input">
+                            <!-- Opções carregadas dinamicamente -->
+                        </select>
+                    </div>
+
+                    <div class="form-group half">
+                        <label for="task-priority-input">Prioridade</label>
+                        <select id="task-priority-input">
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="task-date-input">Prazo Limite</label>
+                        <input type="date" id="task-date-input" required>
+                    </div>
+
+                    <div class="form-group half">
+                        <label for="task-tag-input">Tag / Categoria</label>
+                        <input type="text" id="task-tag-input" placeholder="Ex: Design, Backend, Docs...">
+                    </div>
+                </div>
+
+                <!-- SUBTAREFAS DINÂMICAS -->
+                <div class="form-group">
+                    <label>Subtarefas / Checklist</label>
+                    <div class="subtask-input-wrapper">
+                        <input type="text" id="subtask-add-input" placeholder="Adicionar nova subtarefa...">
+                        <button type="button" class="btn-secondary" id="btn-add-subtask">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+                    <ul class="subtask-list" id="modal-subtask-list">
+                        <!-- Carregadas via javascript -->
+                    </ul>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="btn-cancel-task">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="btn-save-task">Salvar Tarefa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts da aplicação -->
+    <script src="app.js"></script>
+</body>
+</html>
